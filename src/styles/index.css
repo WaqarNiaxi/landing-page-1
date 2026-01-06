@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap')
+layer(base);
+
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-xs: 450px;
+  --breakpoint-sm: 575px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1400px;
+
+  /* Gamma Colors */
+  --color-current: currentColor;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-black: #15182F; /* Gamma Dark */
+  --color-dark: #15182F;  /* Gamma Dark */
+  --color-primary: #485BFF; /* Gamma Blue */
+  --color-secondary: #2E29A6; /* Gamma Dark Blue */
+  --color-accent: #15F5BA; /* Gamma Aquamarine */
+  --color-dust: #96E9C6;   /* Gamma Aquamarine Dust */
+  --color-bg-color: #F0F3FF; /* Gamma Light background */
+
+  --color-body-color: #15182F; /* foreground text */
+  --color-body-color-dark: #2E29A6; /* secondary text */
+
+  --color-stroke: #DCE0F8; /* optional lighter stroke */
+  --color-stroke-dark: #2E29A6;
+
+ /* Grayscale converted to Gamma color palette */
+--color-gray-50: #F0F3FF;   /* Gamma Light */
+--color-gray-100: #E6F7F0;  /* Slightly lighter dust/aqua blend */
+--color-gray-200: #C6EEDC;  /* Dust */
+--color-gray-300: #96E9C6;  /* Gamma Aquamarine Dust */
+--color-gray-400: #48DAB5;  /* Lighter accent/aqua */
+--color-gray-500: #15F5BA;  /* Gamma Aquamarine */
+--color-gray-600: #2E29A6;  /* Gamma Dark Blue */
+--color-gray-700: #485BFF;  /* Gamma Blue */
+--color-gray-800: #15182F;  /* Gamma Dark */
+--color-gray-900: #0F1025;  /* Darker variant of Gamma Dark */
+--color-gray-950: #0A0B1A;  /* Extra dark variant */
+
+
+  /* Shadows */
+  --shadow-sign-up: 0px 5px 10px rgba(72, 91, 255, 0.2); 
+  --shadow-one: 0px 2px 3px rgba(7, 7, 77, 0.05);
+  --shadow-two: 0px 5px 10px rgba(6, 8, 15, 0.1);
+  --shadow-three: 0px 5px 15px rgba(6, 8, 15, 0.05);
+  --shadow-sticky: inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+  --shadow-sticky-dark: inset 0 -1px 0 0 rgba(255, 255, 255, 0.1);
+  --shadow-feature-2: 0px 10px 40px rgba(72, 91, 255, 0.12);
+  --shadow-submit: 0px 5px 20px rgba(72, 91, 255, 0.1);
+  --shadow-submit-dark: 0px 5px 20px rgba(72, 91, 255, 0.1);
+  --shadow-btn: 0px 1px 2px rgba(4, 10, 34, 0.15);
+  --shadow-btn-hover: 0px 1px 2px rgba(0, 0, 0, 0.15);
+  --shadow-btn-light: 0px 1px 2px rgba(0, 0, 0, 0.1);
+
+  --drop-shadow-three: 0px 5px 15px rgba(6, 8, 15, 0.05);
+}
+
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility sticky {
+  & .header-logo {
+    @apply py-5 lg:py-2;
+  }
+
+  & .menu-scroll.active {
+    @apply opacity-70;
+  }
+}
+
+@utility header-logo {
+  .sticky & {
+    @apply py-5 lg:py-2;
+  }
+}
+
+@utility menu-scroll {
+  .sticky &.active {
+    @apply opacity-70;
+  }
+}
+
+@utility active {
+  .sticky &.menu-scroll {
+    @apply opacity-70;
+  }
+}
+
+@utility dot {
+  input#togglePlan:checked ~ & {
+    @apply translate-x-full;
+  }
+}
+
+@utility box {
+  input#checkboxLabel:checked ~ & span {
+    @apply opacity-100;
+  }
+}
+
+@layer base {
+  body {
+    font-family: "Inter", sans-serif;
+  }
+}
+
+@layer components {
+  input[type="checkbox"]:checked ~ label span svg {
+    @apply inline-flex;
+  }
+}
